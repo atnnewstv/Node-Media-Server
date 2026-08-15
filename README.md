@@ -46,6 +46,74 @@ npx node-media-server
 * obs_29.1 or above is required
 * ffmpeg_6.1 or above is required
 
+### Hosting Server Configuration
+
+NodeMediaServer can be configured programmatically or via a `config.json` file.
+
+#### Configuration Options
+
+| Protocol | Property | Type | Description |
+| --- | --- | --- | --- |
+| `rtmp` | `bind` | String | IP address to bind RTMP server (e.g. `"0.0.0.0"`) |
+| `rtmp` | `port` | Number | Port number for RTMP server (default: `1935`) |
+| `rtmps` | `bind` | String | IP address to bind RTMPS server (e.g. `"0.0.0.0"`) |
+| `rtmps` | `port` | Number | Port number for RTMPS server (default: `1936`) |
+| `rtmps` | `key` | String | Path to SSL private key file |
+| `rtmps` | `cert` | String | Path to SSL certificate file |
+| `http` | `bind` | String | IP address to bind HTTP server (e.g. `"0.0.0.0"`) |
+| `http` | `port` | Number | Port number for HTTP server (default: `8000`) |
+| `https` | `bind` | String | IP address to bind HTTPS server (e.g. `"0.0.0.0"`) |
+| `https` | `port` | Number | Port number for HTTPS server (default: `8443`) |
+| `https` | `key` | String | Path to SSL private key file |
+| `https` | `cert` | String | Path to SSL certificate file |
+
+#### Example `config.json`
+
+```json
+{
+  "rtmp": {
+    "bind": "0.0.0.0",
+    "port": 1935
+  },
+  "rtmps": {
+    "bind": "0.0.0.0",
+    "port": 1936,
+    "key": "./key.pem",
+    "cert": "./cert.pem"
+  },
+  "http": {
+    "bind": "0.0.0.0",
+    "port": 8000
+  },
+  "https": {
+    "bind": "0.0.0.0",
+    "port": 8443,
+    "key": "./key.pem",
+    "cert": "./cert.pem"
+  }
+}
+```
+
+#### Programmatic Usage
+
+```js
+const NodeMediaServer = require('node-media-server');
+
+const config = {
+  rtmp: {
+    bind: '0.0.0.0',
+    port: 1935
+  },
+  http: {
+    bind: '0.0.0.0',
+    port: 8000
+  }
+};
+
+const nms = new NodeMediaServer(config);
+nms.run();
+```
+
 ### Push Streaming
 
 ```
